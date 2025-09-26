@@ -7,7 +7,7 @@ import java.util.List;
 
 @Data
 public class AccountGetResponse {
-    private String customerNumber;
+    private long customerNumber;
     private String customerName;
     private String customerMobile;
     private String customerEmail;

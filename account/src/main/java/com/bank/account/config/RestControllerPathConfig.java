@@ -9,6 +9,12 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "rest.controller")
 public class RestControllerPathConfig {
     private Transaction transaction;
+    private Account account;
+
+    @Data
+    public static class Account {
+        private String basePath;
+    }
 
     @Data
     public static class Transaction{
