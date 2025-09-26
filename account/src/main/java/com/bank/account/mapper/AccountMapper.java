@@ -10,11 +10,9 @@ import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 import org.mapstruct.factory.Mappers;
 
-import java.util.Objects;
-
 @Mapper
 public abstract class AccountMapper {
-    public static AccountMapper INSTANCE = Mappers.getMapper(AccountMapper.class);
+    public static final AccountMapper INSTANCE = Mappers.getMapper(AccountMapper.class);
 
     @Mapping(source = "customerName", target = "name")
     @Mapping(source = "customerMobile", target = "mobile")
@@ -31,7 +29,7 @@ public abstract class AccountMapper {
     public abstract AccountGetResponse accountToAccountGetResponse(final Account account);
 
     @Named("accountTypeEnumToString")
-    public static String accountTypeEnumToString (final AccountType accountType){
+    public static String accountTypeEnumToString(final AccountType accountType) {
         return accountType.getType();
     }
 }

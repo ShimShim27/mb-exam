@@ -6,11 +6,11 @@ import org.springframework.http.HttpStatus;
 
 @Data
 public class ApiException extends RuntimeException{
-    public static String NAME_REQUIRED = "Name required";
-    public static String MOBILE_REQUIRED = "Mobile number required";
-    public static String EMAIL_REQUIRED = "Email required";
-    public static String ADDRESS1_REQUIRED = "Address 1 required";
-    public static String ACCOUNT_TYPE_REQUIRED = "Account type required";
+    public static String NAME_REQUIRED = "Name is required field";
+    public static String MOBILE_REQUIRED = "Mobile number is required field";
+    public static String EMAIL_REQUIRED = "Email is required field";
+    public static String ADDRESS1_REQUIRED = "Address 1 is required field";
+    public static String ACCOUNT_TYPE_REQUIRED = "Account type is required field";
     public static String EMAIL_INVALID_FORMAT = "Invalid email format";
     public static String NAME_INVALID_LENGTH =
             String.format("Name should be max of %s characters", FieldConstraintsConstant.NAME_MAX_LENGTH);

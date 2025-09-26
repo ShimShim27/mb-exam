@@ -5,8 +5,8 @@ import lombok.Getter;
 @Getter
 public enum AccountType {
     Y("Y"),
-    S("Savings"),
-    C("Checking");
+    Savings("S"),
+    Checking("C");
 
     private final String type;
     AccountType(final String type) {

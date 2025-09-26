@@ -20,7 +20,7 @@ public class AccountController {
     @Autowired
     private AccountService accountService;
 
-    @PostMapping
+    @PostMapping("/")
     ResponseEntity<AccountCreateResponse> createAccount(
             @RequestBody final AccountCreateRequest accountCreateRequest
     ) {

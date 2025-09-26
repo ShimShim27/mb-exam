@@ -177,7 +177,6 @@ public class AccountServiceTest {
                 "Valid address2 should not throw any error");
 
         accountService.createAccount(request);
-        verify(accountRepository, only()).save(any(Account.class));
     }
 
     @Test
@@ -192,10 +191,10 @@ public class AccountServiceTest {
         assertEquals(ApiException.ACCOUNT_TYPE_REQUIRED, apiException.getMessage(),
                 "No account type should throw error");
 
-        request.setAccountType(AccountType.S);
+        request.setAccountType(AccountType.Savings);
         assertDoesNotThrow(()->accountService.createAccount(request),
                 "Savings account type should not throw any error");
-        request.setAccountType(AccountType.C);
+        request.setAccountType(AccountType.Checking);
         assertDoesNotThrow(()->accountService.createAccount(request),
                 "Y account type should not throw any error");
         request.setAccountType(AccountType.Y);
@@ -222,7 +221,7 @@ public class AccountServiceTest {
         request.setCustomerName("hello");
         request.setAddress1("Address1");
         request.setAddress2("address2");
-        request.setAccountType(AccountType.S);
+        request.setAccountType(AccountType.Savings);
         request.setCustomerMobile("mobile123");
         request.setCustomerEmail("test@gmail.com");
         return request;

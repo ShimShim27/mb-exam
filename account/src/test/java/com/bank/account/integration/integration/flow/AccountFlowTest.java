@@ -6,20 +6,27 @@ import com.bank.account.entity.Account;
 import com.bank.account.enums.AccountType;
 import com.bank.account.exception.ApiException;
 import com.bank.account.repo.AccountRepository;
+import com.bank.account.rest.client.TransactionRestClient;
 import com.bank.account.rest.request.account.AccountCreateRequest;
 import com.bank.account.rest.response.account.AccountCreateResponse;
 import com.bank.account.rest.response.account.AccountGetResponse;
 import com.bank.account.rest.response.commons.ApiErrorResponse;
+import com.bank.account.rest.response.transaction.SavingsResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -40,6 +47,9 @@ public class AccountFlowTest {
 
     @Autowired
     private AccountRepository accountRepository;
+
+    @MockitoBean
+    private TransactionRestClient transactionRestClient;
 
     private String basePath;
 
@@ -68,6 +78,9 @@ public class AccountFlowTest {
     @Test
     @DisplayName("Get account flow should return the existing account")
     void getAccountFlowShouldReturnExistingAccount() throws Exception {
+        Mockito.when(transactionRestClient.getSavings(Mockito.any()))
+                .thenReturn(ResponseEntity.ok(new ArrayList<>()));
+
         final Account account = accountRepository.save(createAccountObject());
 
         final String path = String.format("%s/%s",basePath, account.getId());
@@ -104,7 +117,7 @@ public class AccountFlowTest {
         request.setCustomerName("hello");
         request.setAddress1("Address1");
         request.setAddress2("address2");
-        request.setAccountType(AccountType.S);
+        request.setAccountType(AccountType.Savings);
         request.setCustomerMobile("mobile123");
         request.setCustomerEmail("test@gmail.com");
         return request;
@@ -115,7 +128,7 @@ public class AccountFlowTest {
         account.setName("hello");
         account.setAddress1("Address1");
         account.setAddress2("address2");
-        account.setAccountType(AccountType.S.getType());
+        account.setAccountType(AccountType.Savings.getType());
         account.setMobile("mobile123");
         account.setEmail("test@gmail.com");
         return account;
