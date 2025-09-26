@@ -17,5 +17,5 @@ public class Account {
     private String email;
     private String address1;
     private String address2;
-    private char accountType;
+    private String accountType;
 }

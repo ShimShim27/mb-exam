@@ -11,8 +11,10 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(final HttpSecurity httpSecurity) throws Exception {
+        // temporary disable to avoid requiring authentications for exam purposes
         return httpSecurity.formLogin(AbstractHttpConfigurer::disable)
-                .cors(AbstractHttpConfigurer::disable) // temporary disable to avoid requiring authentications
+                .cors(AbstractHttpConfigurer::disable)
+                .csrf(AbstractHttpConfigurer::disable)
                 .build();
     }
 }

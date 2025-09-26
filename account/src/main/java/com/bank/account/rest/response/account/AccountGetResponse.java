@@ -1,6 +1,7 @@
 package com.bank.account.rest.response.account;
 
 import com.bank.account.rest.response.transaction.SavingsResponse;
+import lombok.Builder;
 import lombok.Data;
 
 import java.util.List;
