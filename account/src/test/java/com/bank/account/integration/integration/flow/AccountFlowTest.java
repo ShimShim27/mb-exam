@@ -11,12 +11,10 @@ import com.bank.account.rest.request.account.AccountCreateRequest;
 import com.bank.account.rest.response.account.AccountCreateResponse;
 import com.bank.account.rest.response.account.AccountGetResponse;
 import com.bank.account.rest.response.commons.ApiErrorResponse;
-import com.bank.account.rest.response.transaction.SavingsResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -29,6 +27,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -78,12 +77,15 @@ public class AccountFlowTest {
     @Test
     @DisplayName("Get account flow should return the existing account")
     void getAccountFlowShouldReturnExistingAccount() throws Exception {
-        Mockito.when(transactionRestClient.getSavings(Mockito.any()))
-                .thenReturn(ResponseEntity.ok(new ArrayList<>()));
 
         final Account account = accountRepository.save(createAccountObject());
 
-        final String path = String.format("%s/%s",basePath, account.getId());
+        final long id = account.getId();
+
+        when(transactionRestClient.getSavings(id))
+                .thenReturn(ResponseEntity.ok(new ArrayList<>()));
+
+        final String path = String.format("%s/%s",basePath, id);
         final String response = mockMvc.perform(get(path))
                 .andExpect(status().isFound())
                 .andReturn().getResponse().getContentAsString();
@@ -117,7 +119,7 @@ public class AccountFlowTest {
         request.setCustomerName("hello");
         request.setAddress1("Address1");
         request.setAddress2("address2");
-        request.setAccountType(AccountType.Savings);
+        request.setAccountType(AccountType.Savings.getType());
         request.setCustomerMobile("mobile123");
         request.setCustomerEmail("test@gmail.com");
         return request;

@@ -17,6 +17,7 @@ public abstract class AccountMapper {
     @Mapping(source = "customerName", target = "name")
     @Mapping(source = "customerMobile", target = "mobile")
     @Mapping(source = "customerEmail", target = "email")
+    @Mapping(source = "accountType", target = "accountType", qualifiedByName = "accountStringToEnum")
     public abstract AccountData accountCreateRequestToAccountData(final AccountCreateRequest createRequest);
 
     @Mapping(source = "accountType", target = "accountType", qualifiedByName = "accountTypeEnumToString")
@@ -31,5 +32,14 @@ public abstract class AccountMapper {
     @Named("accountTypeEnumToString")
     public static String accountTypeEnumToString(final AccountType accountType) {
         return accountType.getType();
+    }
+
+    @Named("accountStringToEnum")
+    public static AccountType accountStringToEnum(final String accountTypeString) {
+        for (AccountType accountType: AccountType.values()) {
+            if (accountType.getType().equals(accountTypeString)) return accountType;
+        }
+
+        return null;
     }
 }

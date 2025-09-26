@@ -13,9 +13,9 @@ server:
 rest:
   controller:
     account:
-      version: /api/v1
-      base-path: ${rest.controller.account.version}/account
+      version: /api/v1/
+      base-path: ${rest.controller.account.version}account/
     transaction:
       host: http://localhost:1002
       version: /api/v1
-      base-path: ${rest.controller.transaction.host}/${rest.controller.transaction.version}/transaction
+      base-path: ${rest.controller.transaction.host}/${rest.controller.transaction.version}/transaction/

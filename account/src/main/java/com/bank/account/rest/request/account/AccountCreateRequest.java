@@ -10,5 +10,5 @@ public class AccountCreateRequest {
     private String customerEmail;
     private String address1;
     private String address2;
-    private AccountType accountType;
+    private String accountType;
 }

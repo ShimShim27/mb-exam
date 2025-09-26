@@ -187,19 +187,25 @@ public class AccountServiceTest {
         final AccountCreateRequest request = createAccountCreateRequestObject();
         request.setAccountType(null);
 
-        final ApiException apiException = assertThrows(ApiException.class, ()->accountService.createAccount(request));
+        ApiException apiException = assertThrows(ApiException.class, ()->accountService.createAccount(request));
         assertEquals(ApiException.ACCOUNT_TYPE_REQUIRED, apiException.getMessage(),
                 "No account type should throw error");
 
-        request.setAccountType(AccountType.Savings);
+        request.setAccountType(AccountType.Savings.getType());
         assertDoesNotThrow(()->accountService.createAccount(request),
                 "Savings account type should not throw any error");
-        request.setAccountType(AccountType.Checking);
+        request.setAccountType(AccountType.Checking.getType());
         assertDoesNotThrow(()->accountService.createAccount(request),
                 "Y account type should not throw any error");
-        request.setAccountType(AccountType.Y);
+        request.setAccountType(AccountType.Y.getType());
         assertDoesNotThrow(()->accountService.createAccount(request),
                 "Checking account type should not throw any error");
+
+        request.setAccountType("Hekalkka");
+        apiException = assertThrows(ApiException.class,()->accountService.createAccount(request));
+        assertEquals(ApiException.ACCOUNT_TYPE_NOT_VALID, apiException.getMessage(),
+                "Invalid account type should throw error");
+
     }
 
 
@@ -221,7 +227,7 @@ public class AccountServiceTest {
         request.setCustomerName("hello");
         request.setAddress1("Address1");
         request.setAddress2("address2");
-        request.setAccountType(AccountType.Savings);
+        request.setAccountType(AccountType.Savings.getType());
         request.setCustomerMobile("mobile123");
         request.setCustomerEmail("test@gmail.com");
         return request;

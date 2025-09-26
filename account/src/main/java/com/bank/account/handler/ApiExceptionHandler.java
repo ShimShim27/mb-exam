@@ -5,6 +5,7 @@ import com.bank.account.exception.ApiException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -15,21 +16,6 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 @RestControllerAdvice
 public class ApiExceptionHandler  extends ResponseEntityExceptionHandler {
     private final static String INVALID_INPUT_FORMAT = "Invalid input for field %s";
-
-    @Override
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        final int statusCode = status.value();
-        String message = "";
-        for (FieldError error : ex.getBindingResult().getFieldErrors()){
-            message = String.format(INVALID_INPUT_FORMAT,error.getField() );
-            break;
-        }
-        final ApiErrorResponse apiErrorResponse =createApiErrorResponse(
-                statusCode,message
-        );
-
-        return ResponseEntity.status(statusCode).body(apiErrorResponse);
-    }
 
     @ExceptionHandler({ApiException.class})
     public ResponseEntity<ApiErrorResponse> handleApiException(final ApiException exception) {

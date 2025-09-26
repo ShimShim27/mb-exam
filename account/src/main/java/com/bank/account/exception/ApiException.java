@@ -27,6 +27,8 @@ public class ApiException extends RuntimeException{
 
     public static String CUSTOMER_NOT_FOUND = "Customer not found";
 
+    public static String ACCOUNT_TYPE_NOT_VALID = "Account type not valid";
+
     private int errorStatusCode = HttpStatus.BAD_REQUEST.value();
 
     public ApiException(final String message) {

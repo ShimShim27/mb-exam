@@ -51,7 +51,7 @@ public class AccountService {
         final String email = createRequest.getCustomerEmail();
         final String address1 = createRequest.getAddress1();
         final String address2 = createRequest.getAddress2();
-        final AccountType accountType = createRequest.getAccountType();
+        final String accountType = createRequest.getAccountType();
 
         if (StringUtil.isEmpty(name)) {
             throw new ApiException(ApiException.NAME_REQUIRED);
@@ -98,6 +98,16 @@ public class AccountService {
         if (accountType == null) {
             throw new ApiException(ApiException.ACCOUNT_TYPE_REQUIRED);
         }
+
+        boolean isValidAccountType = false;
+        for (AccountType accountTypeEnum: AccountType.values()) {
+            if (accountTypeEnum.getType().equals(accountType)) {
+                isValidAccountType = true;
+                break;
+            }
+        }
+
+        if (!isValidAccountType) throw new ApiException(ApiException.ACCOUNT_TYPE_NOT_VALID);
     }
 
 
