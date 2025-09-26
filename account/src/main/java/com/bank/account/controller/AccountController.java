@@ -1,8 +1,8 @@
 package com.bank.account.controller;
 
-import com.bank.account.dto.rest.account.AccountCreateRequest;
-import com.bank.account.dto.rest.account.AccountCreateResponse;
-import com.bank.account.dto.rest.account.AccountGetResponse;
+import com.bank.account.rest.request.account.AccountCreateRequest;
+import com.bank.account.rest.response.account.AccountCreateResponse;
+import com.bank.account.rest.response.account.AccountGetResponse;
 import com.bank.account.service.AccountService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

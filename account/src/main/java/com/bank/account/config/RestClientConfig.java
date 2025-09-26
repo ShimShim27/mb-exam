@@ -1,6 +1,6 @@
 package com.bank.account.config;
 
-import com.bank.account.base.rest.TransactionRestClient;
+import com.bank.account.rest.client.TransactionRestClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

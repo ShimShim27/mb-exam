@@ -1,4 +1,4 @@
-package com.bank.account.dto.rest.transaction;
+package com.bank.account.rest.response.transaction;
 
 import com.bank.account.enums.AccountType;
 import lombok.Data;

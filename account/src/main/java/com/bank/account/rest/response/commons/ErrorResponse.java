@@ -1,4 +1,4 @@
-package com.bank.account.dto.rest.common;
+package com.bank.account.rest.response.commons;
 
 import lombok.Data;
 

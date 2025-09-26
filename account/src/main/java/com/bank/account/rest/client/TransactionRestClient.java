@@ -1,6 +1,6 @@
-package com.bank.account.base.rest;
+package com.bank.account.rest.client;
 
-import com.bank.account.dto.rest.transaction.SavingsResponse;
+import com.bank.account.rest.response.transaction.SavingsResponse;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

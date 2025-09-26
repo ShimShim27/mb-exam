@@ -1,6 +1,6 @@
-package com.bank.account.validation;
+package com.bank.account.handler;
 
-import com.bank.account.dto.rest.common.ErrorResponse;
+import com.bank.account.rest.response.commons.ErrorResponse;
 import com.bank.account.exception.ApiException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
